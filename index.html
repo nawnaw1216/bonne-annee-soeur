@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -233,7 +234,7 @@ footer {
   font-size: 11px;
 }
 
-/* Cœurs qui flottent */
+/* Cœurs flottants */
 .floating-heart {
   position: fixed;
   bottom: -45px;
@@ -258,7 +259,7 @@ footer {
   }
 }
 
-/* Apparition douce au défilement */
+/* Apparition au défilement */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -270,7 +271,7 @@ footer {
   transform: translateY(0);
 }
 
-/* Petites étoiles au clic */
+/* Étoiles au clic */
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -329,7 +330,6 @@ footer {
   .letter p { font-size: 13px; }
 }
 
-/* Respecte les préférences de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -364,41 +364,17 @@ footer {
     <article class="letter">
       <h2>Ma chère sœur, ❤️</h2>
 
-      <p>
-        Une nouvelle année commence et je ne pouvais pas la laisser
-        passer sans t'écrire quelques mots.
-      </p>
+      <p>Une nouvelle année commence et je ne pouvais pas la laisser passer sans t'écrire quelques mots.</p>
 
-      <p>
-        Je te souhaite une année pleine de joie, de bonheur, de santé,
-        de réussite et surtout de moments inoubliables.
-      </p>
+      <p>Je te souhaite une année pleine de joie, de bonheur, de santé, de réussite et surtout de moments inoubliables.</p>
 
-      <p>
-        Je souhaite à toi, à ton mari et à notre petite princesse Lylia
-        tout le bonheur du monde. Que votre maison soit toujours remplie
-        de rires, d'amour, de tendresse et de belles surprises.
-      </p>
+      <p>Je souhaite à toi, à ton mari et à notre petite princesse Lylia tout le bonheur du monde. Que votre maison soit toujours remplie de rires, d'amour, de tendresse et de belles surprises.</p>
 
-      <p>
-        J'espère que cette nouvelle année vous apportera tout ce que
-        vos cœurs désirent et encore plus. Que Lylia grandisse entourée
-        de beaucoup d'amour et que vous puissiez réaliser ensemble
-        tous vos beaux rêves.
-      </p>
+      <p>J'espère que cette nouvelle année vous apportera tout ce que vos cœurs désirent et encore plus. Que Lylia grandisse entourée de beaucoup d'amour et que vous puissiez réaliser ensemble tous vos beaux rêves.</p>
 
-      <p>
-        J'espère aussi qu'on continuera à créer beaucoup de souvenirs
-        ensemble, à rire pour rien, à partager de beaux moments et à
-        garder toutes ces petites choses qui rendent notre histoire
-        si spéciale.
-      </p>
+      <p>J'espère aussi qu'on continuera à créer beaucoup de souvenirs ensemble, à rire pour rien, à partager de beaux moments et à garder toutes ces petites choses qui rendent notre histoire si spéciale.</p>
 
-      <p>
-        Merci pour tous les souvenirs de 2026. Chaque moment partagé
-        avec toi a sa place dans mon cœur, et j'espère que 2027 nous
-        en offrira encore mille autres.
-      </p>
+      <p>Merci pour tous les souvenirs de 2026. Chaque moment partagé avec toi a sa place dans mon cœur, et j'espère que 2027 nous en offrira encore mille autres.</p>
 
       <p>Je vous aime énormément. Bonne année à vous trois ! ❤️</p>
 
@@ -415,22 +391,22 @@ footer {
 
     <div class="gallery">
       <figure class="photo">
-        <img src="images/photo1.png" alt="Souvenir de nous deux au bord de la mer">
+        <img src="photo1.png" alt="Souvenir de nous deux au bord de la mer">
         <figcaption><p>Notre escapade ensemble ♡</p></figcaption>
       </figure>
 
       <figure class="photo">
-        <img src="images/photo2.webp" alt="Notre selfie pendant la sortie en bateau">
+        <img src="photo2.webp" alt="Notre selfie pendant la sortie en bateau">
         <figcaption><p>Toujours des sourires avec toi</p></figcaption>
       </figure>
 
       <figure class="photo">
-        <img src="images/photo3.webp" alt="Un joli moment partagé ensemble">
+        <img src="photo3.webp" alt="Un joli moment partagé ensemble">
         <figcaption><p>Ces petits moments qui comptent</p></figcaption>
       </figure>
 
       <figure class="photo">
-        <img src="images/photo4.webp" alt="Un souvenir de remise de diplôme">
+        <img src="photo4.webp" alt="Un souvenir de remise de diplôme">
         <figcaption><p>Une fierté et un jour inoubliable 🎓</p></figcaption>
       </figure>
     </div>
@@ -450,57 +426,9 @@ footer {
 <footer>Fait avec amour ♡ | 2027</footer>
 
 <script>
-// Cœurs qui flottent doucement
 function createHeart() {
   const heart = document.createElement("span");
   heart.className = "floating-heart";
   heart.textContent = ["♥", "♡", "❤"][Math.floor(Math.random() * 3)];
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (14 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (8 + Math.random() * 6) + "s";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 15000);
-}
-
-// Crée un cœur toutes les 900 ms
-const heartTimer = setInterval(createHeart, 900);
-
-// Révèle les sections et les photos au défilement
-const revealElements = document.querySelectorAll(
-  "#lettre, #souvenirs .section-title, .gallery-intro, .photo, .final"
-);
-
-revealElements.forEach(element => element.classList.add("reveal"));
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(element => observer.observe(element));
-} else {
-  revealElements.forEach(element => element.classList.add("visible"));
-}
-
-// Petites étoiles dorées au clic
-document.addEventListener("click", (event) => {
-  const sparkle = document.createElement("span");
-  sparkle.className = "sparkle";
-  sparkle.textContent = "✧";
-  sparkle.style.left = event.clientX + "px";
-  sparkle.style.top = event.clientY + "px";
-  sparkle.style.fontSize = "25px";
-  document.body.appendChild(sparkle);
-
-  setTimeout(() => sparkle.remove(), 1300);
-});
-</script>
-
-</body>
-</html>
+  heart.style.fontSize = (14
