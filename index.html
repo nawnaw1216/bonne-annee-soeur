@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#800020">
+<title>Bonne Année 2027 — Pour ma sœur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --burgundy: #800020;
+  --red: #a52a35;
+  --beige: #f5ebdd;
+  --cream: #fff9f0;
+  --gold: #c5a46d;
+  --ink: #58252b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--beige);
+  color: var(--ink);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 55px 22px;
+  background:
+    radial-gradient(circle at 50% 15%, rgba(255,255,255,.8), transparent 42%),
+    linear-gradient(145deg, #f9f0e4, #ead8c3);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font: 600 clamp(54px, 10vw, 105px)/1.05 "Dancing Script", cursive;
+  color: var(--burgundy);
+  animation: titleAppear 1.2s ease both;
+}
+
+.year {
+  font: 500 clamp(48px, 8vw, 72px) "Playfair Display", serif;
+  color: var(--gold);
+  margin: 8px 0 18px;
+  animation: titleAppear 1.5s ease both;
+}
+
+.hero p {
+  max-width: 540px;
+  margin: 0 auto 28px;
+  line-height: 2;
+  font-size: 14px;
+  animation: fadeIn 1.8s ease both;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 27px;
+  color: var(--cream);
+  background: var(--burgundy);
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .25s ease;
+  animation: buttonGlow 2.5s infinite;
+}
+
+.btn:hover {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 24px;
+  margin-top: 25px;
+  letter-spacing: 8px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+section {
+  width: min(1050px, 100%);
+  margin: auto;
+  padding: 78px 22px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--burgundy);
+  font: 600 clamp(37px, 6vw, 52px) "Dancing Script", cursive;
+  margin-bottom: 32px;
+}
+
+.letter {
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(27px, 6vw, 62px);
+  background: var(--cream);
+  border: 1px solid #dfcba9;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(88,37,43,.08);
+  position: relative;
+}
+
+.letter:after {
+  content: "♡";
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  color: var(--gold);
+  font-size: 32px;
+  animation: heartbeat 1.8s infinite;
+}
+
+.letter h2 {
+  color: var(--burgundy);
+  font: 600 35px "Dancing Script", cursive;
+  margin-bottom: 23px;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 2.05;
+  margin-bottom: 17px;
+}
+
+.signature {
+  color: var(--burgundy);
+  text-align: right;
+  font: 600 31px "Dancing Script", cursive;
+  margin-top: 25px;
+}
+
+.gallery-intro {
+  max-width: 590px;
+  text-align: center;
+  margin: -12px auto 35px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 820px;
+  margin: auto;
+}
+
+.photo {
+  background: var(--cream);
+  padding: 11px 11px 18px;
+  box-shadow: 0 9px 25px rgba(88,37,43,.12);
+  transform: rotate(-1.2deg);
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.photo:nth-child(even) { transform: rotate(1.2deg); }
+
+.photo:hover {
+  transform: translateY(-8px) rotate(0) scale(1.025);
+  box-shadow: 0 18px 35px rgba(128,0,32,.2);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  background: #eadfce;
+}
+
+.photo p {
+  padding: 13px 5px 0;
+  text-align: center;
+  color: var(--burgundy);
+  font: 500 23px "Dancing Script", cursive;
+}
+
+.final {
+  padding: 75px 20px;
+  text-align: center;
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.final h2 {
+  font: 600 clamp(38px, 7vw, 55px) "Dancing Script", cursive;
+  margin-bottom: 18px;
+}
+
+.final p { font-size: 13px; line-height: 2.1; }
+
+.final .stars {
+  margin-top: 22px;
+  color: #e4c58e;
+  font-size: 26px;
+  letter-spacing: 7px;
+}
+
+footer {
+  background: var(--burgundy);
+  color: #e9d9c5;
+  text-align: center;
+  padding: 18px;
+  font-size: 11px;
+}
+
+/* Cœurs qui flottent */
+.floating-heart {
+  position: fixed;
+  bottom: -45px;
+  color: var(--red);
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatHeart linear forwards;
+  opacity: 0;
+  text-shadow: 0 2px 8px rgba(128,0,32,.12);
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(.6);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  85% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Apparition douce au défilement */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Petites étoiles au clic */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  color: var(--gold);
+  animation: sparkleAnimation 1.2s ease-out forwards;
+}
+
+@keyframes sparkleAnimation {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+}
+
+@keyframes buttonGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(128,0,32,0); }
+  50% { box-shadow: 0 0 22px rgba(128,0,32,.25); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes titleAppear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  section { padding: 58px 16px; }
+  .gallery { grid-template-columns: 1fr; gap: 22px; max-width: 430px; }
+  .photo img { height: auto; max-height: 520px; }
+  .letter p { font-size: 13px; }
+}
+
+/* Respecte les préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Une petite surprise rien que pour toi</div>
+    <h1>Bonne Année</h1>
+    <div class="year">2027</div>
+    <p>
+      Une nouvelle année commence… et je voulais t'offrir
+      quelques mots remplis d'amour, accompagnés de nos plus
+      beaux souvenirs de 2026.
+    </p>
+    <a class="btn" href="#lettre">Lire ta petite lettre ♡</a>
+    <div class="ornament">✧ ♡ ✧</div>
+  </div>
+</header>
+
+<main>
+  <section id="lettre">
+    <h2 class="section-title">Quelques mots pour toi…</h2>
+    <article class="letter">
+      <h2>Ma chère sœur, ❤️</h2>
+
+      <p>
+        Une nouvelle année commence et je ne pouvais pas la laisser
+        passer sans t'écrire quelques mots.
+      </p>
+
+      <p>
+        Je te souhaite une année pleine de joie, de bonheur, de santé,
+        de réussite et surtout de moments inoubliables.
+      </p>
+
+      <p>
+        Je souhaite à toi, à ton mari et à notre petite princesse Lylia
+        tout le bonheur du monde. Que votre maison soit toujours remplie
+        de rires, d'amour, de tendresse et de belles surprises.
+      </p>
+
+      <p>
+        J'espère que cette nouvelle année vous apportera tout ce que
+        vos cœurs désirent et encore plus. Que Lylia grandisse entourée
+        de beaucoup d'amour et que vous puissiez réaliser ensemble
+        tous vos beaux rêves.
+      </p>
+
+      <p>
+        J'espère aussi qu'on continuera à créer beaucoup de souvenirs
+        ensemble, à rire pour rien, à partager de beaux moments et à
+        garder toutes ces petites choses qui rendent notre histoire
+        si spéciale.
+      </p>
+
+      <p>
+        Merci pour tous les souvenirs de 2026. Chaque moment partagé
+        avec toi a sa place dans mon cœur, et j'espère que 2027 nous
+        en offrira encore mille autres.
+      </p>
+
+      <p>Je vous aime énormément. Bonne année à vous trois ! ❤️</p>
+
+      <div class="signature">Avec tout mon amour ♡</div>
+    </article>
+  </section>
+
+  <section id="souvenirs">
+    <h2 class="section-title">Nos petits souvenirs</h2>
+    <p class="gallery-intro">
+      2026, une année, de beaux moments et des souvenirs à garder
+      précieusement. Voici quelques instants de nous deux. ♡
+    </p>
+
+    <div class="gallery">
+      <figure class="photo">
+        <img src="images/photo1.png" alt="Souvenir de nous deux au bord de la mer">
+        <figcaption><p>Notre escapade ensemble ♡</p></figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo2.webp" alt="Notre selfie pendant la sortie en bateau">
+        <figcaption><p>Toujours des sourires avec toi</p></figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo3.webp" alt="Un joli moment partagé ensemble">
+        <figcaption><p>Ces petits moments qui comptent</p></figcaption>
+      </figure>
+
+      <figure class="photo">
+        <img src="images/photo4.webp" alt="Un souvenir de remise de diplôme">
+        <figcaption><p>Une fierté et un jour inoubliable 🎓</p></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<div class="final">
+  <h2>À encore mille souvenirs ensemble…</h2>
+  <p>
+    Que 2027 soit encore plus belle que 2026.<br>
+    Plus de bonheur, plus d'amour, plus de rires<br>
+    et surtout… toujours nous. ❤️
+  </p>
+  <div class="stars">✧ ♡ ✧</div>
+</div>
+
+<footer>Fait avec amour ♡ | 2027</footer>
+
+<script>
+// Cœurs qui flottent doucement
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "floating-heart";
+  heart.textContent = ["♥", "♡", "❤"][Math.floor(Math.random() * 3)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (8 + Math.random() * 6) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 15000);
+}
+
+// Crée un cœur toutes les 900 ms
+const heartTimer = setInterval(createHeart, 900);
+
+// Révèle les sections et les photos au défilement
+const revealElements = document.querySelectorAll(
+  "#lettre, #souvenirs .section-title, .gallery-intro, .photo, .final"
+);
+
+revealElements.forEach(element => element.classList.add("reveal"));
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+// Petites étoiles dorées au clic
+document.addEventListener("click", (event) => {
+  const sparkle = document.createElement("span");
+  sparkle.className = "sparkle";
+  sparkle.textContent = "✧";
+  sparkle.style.left = event.clientX + "px";
+  sparkle.style.top = event.clientY + "px";
+  sparkle.style.fontSize = "25px";
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 1300);
+});
+</script>
+
+</body>
+</html>
